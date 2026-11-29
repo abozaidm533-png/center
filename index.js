@@ -83,19 +83,19 @@ center.post('/sessions', (req, res) => {
     const end = req.body.end;
 
     if (typeof teacherId !== 'number') {
-        return res.status(400).json({ error: 'num is required' });
+        return res.status(400).json({ error: 'teacherId must be a number' });
     }
 
     if (typeof hallId !== 'number') {
-        return res.status(400).json({ error: 'num is required' });
+        return res.status(400).json({ error: 'hallId must be a number' });
     }
 
     if (typeof start !== 'string' || !start.trim()) {
-        return res.status(400).json({ error: 'txt is required' });
+        return res.status(400).json({ error: 'start is required' });
     }
 
     if (typeof end !== 'string' || !end.trim()) {
-        return res.status(400).json({ error: 'txt is required' });
+        return res.status(400).json({ error: 'end is required' });
     }
 
     const teacher = teachers.find(t => teacherId === t.id);
