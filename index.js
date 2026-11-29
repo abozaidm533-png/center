@@ -12,8 +12,14 @@ function loadData() {
     if (!fs.existsSync('data.json')) {
         return { halls: [], teachers: [], sessions: [] };
     }
-    return JSON.parse(fs.readFileSync('data.json', 'utf8'));
+    try {
+        return JSON.parse(fs.readFileSync('data.json', 'utf8'));
+    } catch (err) {
+        console.error('data.json is empty or broken');
+        return { halls: [], teachers: [], sessions: [] };
+    }
 }
+
 
 const saved = loadData();
 let halls = saved.halls;
