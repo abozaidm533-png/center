@@ -151,6 +151,22 @@ center.post('/sessions', (req, res) => {
     res.status(201).json(session);
 });
 
+center.delete('/sessions/:id',(req,res) => {
+    const id = Number(req.params.id);
+
+    const invalidId = (isNaN(id))
+    if (invalidId) {
+        return res.status(400).json({ error: "id must be a number" });
+    }
+    const index= sessions.findIndex(s => s.id === id);
+    if (index === -1 ){
+        return res.status(404).json({error:"session not found"});
+    }
+    sessions.splice(index, 1);
+    saveData();
+    res.status(204).send();
+});
+
 let nextid = halls.length === 0 ? 1 : Math.max(...halls.map(h => h.id)) + 1;
 let nextTeacherId = teachers.length === 0 ? 1 : Math.max(...teachers.map(t => t.id)) + 1;
 let nextSessionId = sessions.length === 0 ? 1 : Math.max(...sessions.map(s => s.id)) + 1;
